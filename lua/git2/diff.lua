@@ -59,7 +59,11 @@ function M.get_raw_hunks(root, file, new_text, old_text)
     end
     root = root or fs.dirname(file)
     local repo_dir = fs.root(root, '.git') or ''
-    file = fs.relpath(repo_dir, file)
+    local buffer_file = fs.relpath(repo_dir, file)
+    if buffer_file == nil then
+        return {}
+    end
+    file = buffer_file
     local repo = git2.Repository.open(repo_dir)
     if repo == nil then
         return {}
